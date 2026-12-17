@@ -8,151 +8,257 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%93%88%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..600&display=swap" rel="stylesheet">
 <style>
+/* Hệ màu lấy từ chính bảng giá chứng khoán Việt Nam:
+   tím = trần, vàng = tham chiếu, xanh lam = sàn, xanh lá = tăng, đỏ = giảm. */
 :root{
-  --bg:#f6f7f9; --card:#fff; --ink:#1b2430; --muted:#5d6b7a; --line:#e3e7ec;
-  --brand:#0b6e4f; --brand-2:#e8f4ef; --up:#0a8a3a; --down:#c62828; --ref:#b58900;
-  --ceil:#8e24aa; --floor:#1565c0; --warn-bg:#fff7e0; --warn-line:#f0c75e;
-  --ex-bg:#eef5ff; --ex-line:#9cc0f0; --radius:12px;
-  --font:"Be Vietnam Pro",-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --ink:#13233d; --ink-2:#4a5a72; --ink-3:#7d8aa0;
+  --page:#eef1f5; --surface:#ffffff; --rule:#d9dfe8; --rule-2:#e8ecf2;
+  --board:#0f1d33; --board-2:#16284a; --board-line:#24395f;
+  --ceil:#a43bd6; --ref:#d79a00; --floor:#1590d6; --up:#169a4b; --down:#d83a2e;
+  --accent:#0f7a49; --accent-ink:#ffffff; --accent-soft:#e3f3ea;
+  --ref-soft:#fbf3dc; --floor-soft:#e4f1fa; --down-soft:#fbe7e5; --ceil-soft:#f3e7fa;
+  --sans:"Archivo","Segoe UI",Roboto,Arial,sans-serif;
+  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
 }
 @media (prefers-color-scheme:dark){
-  :root{--bg:#11161c;--card:#19212a;--ink:#e6ebf0;--muted:#9aa8b6;--line:#2a3542;
-    --brand:#3fbf8f;--brand-2:#173229;--warn-bg:#2d2715;--warn-line:#7a6326;--ex-bg:#172335;--ex-line:#34527a}
+  :root{--ink:#e4e9f1;--ink-2:#aab6c7;--ink-3:#7f8ca0;--page:#0d1626;--surface:#142036;--rule:#26385a;--rule-2:#1c2b46;
+    --board:#081120;--board-2:#0f1c33;--accent:#2bb673;--accent-ink:#06140c;--accent-soft:#12321f;
+    --ref-soft:#2f2711;--floor-soft:#10273a;--down-soft:#361715;--ceil-soft:#2a1838}
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.65;font-size:16px}
-a{color:var(--brand)}
-.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:10px 18px;background:var(--card);border-bottom:1px solid var(--line)}
-.brand{font-weight:700;text-decoration:none;color:var(--ink);flex:1}
-.logo{color:var(--brand)}
-.menu-btn{display:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:4px 10px;font-size:18px;cursor:pointer}
-.progress-mini{font-size:13px;color:var(--muted);white-space:nowrap}
-.layout{display:grid;grid-template-columns:270px 1fr;max-width:1250px;margin:0 auto}
-.sidebar{position:sticky;top:53px;height:calc(100vh - 53px);overflow:auto;padding:18px 12px;border-right:1px solid var(--line)}
-.sidebar h4{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:16px 10px 6px}
-.sidebar a{display:flex;gap:8px;align-items:flex-start;padding:7px 10px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:14.5px}
-.sidebar a:hover{background:var(--brand-2)}
-.sidebar a.active{background:var(--brand-2);color:var(--brand);font-weight:600}
-.sidebar .wk{font-size:12px;color:var(--muted);min-width:58px}
-.sidebar .done-dot{margin-left:auto;color:var(--up)}
-main{padding:28px 34px 60px;min-width:0;outline:none}
-.footer{max-width:1250px;margin:0 auto;padding:18px 34px 40px;color:var(--muted);font-size:13.5px;border-top:1px solid var(--line)}
-h1{font-size:30px;line-height:1.25;margin:0 0 8px}
-h2{font-size:22px;margin:34px 0 10px;scroll-margin-top:70px}
-h3{font-size:18px;margin:22px 0 8px}
-.lead{color:var(--muted);font-size:17px;margin:0 0 18px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin:14px 0}
-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14.5px;background:var(--card);border-radius:10px;overflow:hidden;display:block;overflow-x:auto}
-thead th{background:var(--brand-2);text-align:left}
-th,td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
-tbody tr:last-child td{border-bottom:none}
-.note{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:10px;padding:12px 14px;margin:12px 0}
-.example{background:var(--ex-bg);border:1px solid var(--ex-line);border-left:5px solid var(--ex-line);border-radius:10px;padding:12px 16px;margin:14px 0}
-.ex-tag{font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--floor);margin-bottom:4px}
-@media (prefers-color-scheme:dark){.ex-tag{color:#8ab4f8}}
-.formula{font-family:ui-monospace,Consolas,monospace;background:var(--card);border:1px dashed var(--line);border-radius:8px;padding:10px 14px;margin:8px 0;font-size:14.5px;overflow-x:auto}
-.src,.small{font-size:13px;color:var(--muted);display:block;margin-top:6px}
-.btn{display:inline-block;border:1px solid var(--brand);background:var(--brand);color:#fff;border-radius:9px;padding:8px 16px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
-.btn.ghost{background:transparent;color:var(--brand)}
-.btn:disabled{opacity:.5;cursor:default}
-.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;font-variant-numeric:tabular-nums}
+a{color:var(--accent);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--floor);outline-offset:2px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
-/* Trang chủ */
-.hero{background:linear-gradient(135deg,var(--brand-2),var(--card));border:1px solid var(--line);border-radius:16px;padding:28px}
-.stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-width:130px}
-.stat b{display:block;font-size:22px}
-.stat span{font-size:13px;color:var(--muted)}
-.roadmap{position:relative;margin:20px 0;padding-left:28px}
-.roadmap::before{content:"";position:absolute;left:10px;top:6px;bottom:6px;width:3px;background:var(--line);border-radius:2px}
-.step{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 12px;text-decoration:none;color:var(--ink);display:block}
-.step:hover{border-color:var(--brand)}
-.step::before{content:"";position:absolute;left:-24px;top:18px;width:13px;height:13px;border-radius:50%;background:var(--card);border:3px solid var(--line)}
-.step.done::before{background:var(--up);border-color:var(--up)}
-.step .wk{font-size:13px;color:var(--brand);font-weight:700}
-.step .t{font-weight:700;font-size:17px}
-.step .o{color:var(--muted);font-size:14px}
-.step .meta{float:right;font-size:13px;color:var(--muted)}
-.gate{border:2px dashed var(--down);background:var(--warn-bg)}
-.gate::before{border-color:var(--down)}
-.tools-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
-.tools-grid a{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;text-decoration:none;color:var(--ink)}
-.tools-grid a:hover{border-color:var(--brand)}
-.tools-grid b{display:block}
-.tools-grid span{font-size:14px;color:var(--muted)}
+/* ── Khung ── */
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;height:58px;padding:0 22px;background:var(--board);color:#fff}
+.brand{flex:1;color:#fff;text-decoration:none;font-weight:700;font-stretch:112%;letter-spacing:-.01em;font-size:17px;display:flex;align-items:center;gap:10px;min-width:0}
+.brand span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.logo{display:inline-grid;grid-template-columns:repeat(3,6px);gap:3px;align-items:end;height:18px;flex:none}
+.logo i{display:block;width:6px;border-radius:1px}
+.logo i:nth-child(1){height:8px;background:var(--floor)}.logo i:nth-child(2){height:13px;background:var(--ref)}.logo i:nth-child(3){height:18px;background:var(--up)}
+.progress-mini{display:flex;align-items:center;gap:10px;font-size:13px;color:#b9c6da;white-space:nowrap}
+.bar{width:120px;height:6px;border-radius:3px;background:var(--board-line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--up);transition:width .4s}
+.menu-btn{display:none;background:none;border:1px solid var(--board-line);color:#fff;border-radius:8px;width:38px;height:34px;font-size:18px;cursor:pointer}
+.layout{display:grid;grid-template-columns:288px minmax(0,1fr);max-width:1320px;margin:0 auto}
+main{padding:40px 56px 80px;outline:none;min-width:0}
+.footer{max-width:1320px;margin:0 auto;padding:22px 56px 48px 344px;color:var(--ink-3);font-size:13.5px}
 
-/* Bài học */
-.toc{font-size:14px;margin:10px 0 0;padding-left:18px;columns:2}
-@media(max-width:700px){.toc{columns:1}}
-.goal{background:var(--brand-2);border-radius:10px;padding:12px 16px;margin:10px 0}
-.pager{display:flex;justify-content:space-between;gap:10px;margin-top:30px;flex-wrap:wrap}
+/* ── Thanh bên ── */
+.sidebar{position:sticky;top:58px;height:calc(100vh - 58px);overflow:auto;padding:26px 16px 30px 22px;border-right:1px solid var(--rule)}
+.sidebar h4{font-size:13px;font-weight:600;color:var(--ink-3);margin:22px 8px 8px;font-stretch:100%}
+.sidebar h4:first-child{margin-top:0}
+.sidebar a{display:grid;grid-template-columns:62px 1fr 12px;gap:6px;align-items:baseline;padding:8px 8px;border-radius:7px;color:var(--ink);text-decoration:none;font-size:14.5px;line-height:1.35}
+.sidebar a.tool{grid-template-columns:1fr}
+.sidebar a:hover{background:var(--surface)}
+.sidebar a.active{background:var(--surface);box-shadow:inset 3px 0 0 var(--ref);font-weight:600}
+.sidebar .wk{font-size:12.5px;color:var(--ink-3);font-stretch:88%;font-weight:600}
+.sidebar .dot{width:8px;height:8px;border-radius:2px;background:var(--rule);align-self:center}
+.sidebar .dot.done{background:var(--up)}
+.sidebar .dot.next{background:var(--ref)}
 
-/* Máy tính */
-.calc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin:16px 0}
-.calc h4{margin:0 0 10px;font-size:16px}
-.calc h4::before{content:"🧮 "}
-.fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
-.fields label{font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:4px}
-.fields input,.fields select,.jform input,.jform textarea,.jform select,.search{font:inherit;font-size:15px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
-.out{margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--bg);font-size:15px}
-.out .row{display:flex;justify-content:space-between;gap:10px;padding:3px 0;border-bottom:1px dashed var(--line)}
-.out .row:last-child{border-bottom:none}
-.pos{color:var(--up);font-weight:700}.neg{color:var(--down);font-weight:700}
-.ref{color:var(--ref);font-weight:700}.ceil{color:var(--ceil);font-weight:700}.floor{color:var(--floor);font-weight:700}
-.hint{font-size:13px;color:var(--muted);margin-top:8px}
+/* ── Chữ ── */
+h1,h2,h3{font-family:var(--sans);letter-spacing:-.015em;color:var(--ink)}
+h1{font-size:clamp(30px,4vw,46px);line-height:1.08;font-weight:800;font-stretch:118%;margin:0 0 14px}
+h2{font-size:25px;line-height:1.2;font-weight:700;font-stretch:110%;margin:52px 0 14px;scroll-margin-top:80px;padding-top:22px;border-top:2px solid var(--ink)}
+h3{font-size:18px;margin:26px 0 8px}
+.prose{font-family:var(--serif);font-size:18px;line-height:1.7;max-width:70ch}
+.prose p,.prose li{max-width:68ch}
+.prose ul,.prose ol{padding-left:1.3em}
+.prose li{margin:5px 0}
+.prose li::marker{color:var(--ink-3)}
+.prose b{font-weight:650}
+.lede{font-family:var(--serif);font-size:20px;line-height:1.55;color:var(--ink-2);max-width:60ch;margin:0 0 26px}
+.small,.src{font-family:var(--sans);font-size:13px;color:var(--ink-3);display:block;margin-top:8px;line-height:1.5}
+.src a{color:var(--ink-2)}
 
-/* Quiz */
-.quiz{margin-top:10px}
-.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
-.q p.qt{font-weight:600;margin:0 0 8px}
-.opt{display:block;width:100%;text-align:left;font:inherit;font-size:15px;padding:8px 12px;margin:6px 0;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer}
-.opt:hover:not(:disabled){border-color:var(--brand)}
-.opt.right{background:#e2f6e9;border-color:var(--up);color:#0b4f24}
-.opt.wrong{background:#fde7e7;border-color:var(--down);color:#7a1414}
+/* ── Khối nội dung ── */
+.prose table{font-family:var(--sans);font-size:14.5px;line-height:1.45;width:100%;max-width:none;border-collapse:collapse;margin:18px 0;display:block;overflow-x:auto;background:var(--surface);border:1px solid var(--rule);border-radius:10px}
+.prose table thead th{background:var(--board);color:#fff;font-weight:600;text-align:left;white-space:nowrap}
+.prose th,.prose td{padding:10px 14px;border-bottom:1px solid var(--rule-2);vertical-align:top}
+.prose tbody tr:last-child td{border-bottom:none}
+.prose tbody td:first-child{font-weight:600}
+.note{font-family:var(--sans);font-size:15.5px;line-height:1.6;background:var(--ceil-soft);border-left:4px solid var(--ceil);padding:14px 18px;margin:20px 0;border-radius:0 8px 8px 0;max-width:68ch}
+.example{font-family:var(--sans);font-size:15.5px;line-height:1.6;background:var(--surface);border:1px solid var(--rule);border-top:4px solid var(--ref);border-radius:4px 4px 10px 10px;padding:16px 20px 18px;margin:24px 0}
+.example p,.example li{max-width:none}
+.ex-tag{display:inline-block;font-weight:700;font-size:13.5px;color:#7a5600;background:var(--ref-soft);padding:2px 10px;border-radius:4px;margin-bottom:8px}
+@media (prefers-color-scheme:dark){.ex-tag{color:#f2c75a}}
+.example table{margin:12px 0 4px}
+.formula{font-family:var(--serif);font-style:italic;font-size:19px;line-height:1.5;padding:14px 0 14px 20px;margin:14px 0;border-left:3px solid var(--floor);color:var(--ink);max-width:68ch}
+
+/* ── Nút ── */
+.btn{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--accent);background:var(--accent);color:var(--accent-ink);border-radius:8px;padding:10px 18px;font:600 15px/1.2 var(--sans);cursor:pointer;text-decoration:none}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn-row{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0}
+
+/* ── Trang chủ ── */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;align-items:center;padding-bottom:36px}
+.hero h1{font-size:clamp(34px,4.6vw,58px)}
+.facts{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px;color:var(--ink-2);margin-top:6px}
+.facts b{color:var(--ink);font-weight:700}
+
+.board{background:var(--board);color:#e6edf7;border-radius:14px;padding:18px 18px 14px;box-shadow:0 18px 40px -18px rgba(15,29,51,.55)}
+.board-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.board-head b{font-size:22px;font-stretch:115%;letter-spacing:.02em;color:var(--up)}
+.board-head span{font-size:13px;color:#8ea0bd}
+.cells{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.cell{background:var(--board-2);border:1px solid transparent;border-radius:8px;padding:9px 10px;text-align:left;cursor:pointer;font:inherit;color:inherit}
+.cell:hover{border-color:var(--board-line)}
+.cell[aria-pressed="true"]{border-color:#fff}
+.cell small{display:block;font-size:12px;color:#8ea0bd;margin-bottom:2px}
+.cell strong{display:block;font-size:20px;font-weight:700;font-stretch:105%}
+.cell.wide{grid-column:span 2}
+.c-ceil strong{color:var(--ceil)}.c-ref strong{color:var(--ref)}.c-floor strong{color:var(--floor)}.c-up strong{color:#2fd27a}.c-down strong{color:#ff6b5e}
+.c-ceil strong{color:#c97df0}.c-floor strong{color:#4cb6f2}
+.depth{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.depth .cell strong{font-size:15px;line-height:1.55;font-weight:600}
+.tick{animation:tick 1.6s ease-out .6s 1 both}
+@keyframes tick{0%{background:var(--board-2)}25%{background:#1f6b41}100%{background:var(--board-2)}}
+.board-explain{margin-top:12px;padding:12px 14px;border-radius:8px;background:#0a1527;font-size:14.5px;line-height:1.55;min-height:92px}
+.board-explain b{color:#fff}
+.board-foot{font-size:12.5px;color:#8ea0bd;margin-top:10px}
+
+.roadmap{margin-top:4px}
+.rm{display:grid;grid-template-columns:96px minmax(0,1fr) 110px 120px;gap:18px;align-items:center;padding:18px 6px;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none}
+a.rm:hover{background:var(--surface)}
+.rm .wk{font-weight:700;font-stretch:90%;color:var(--ink-2)}
+.rm .t{font-size:19px;font-weight:700;font-stretch:108%;letter-spacing:-.01em;line-height:1.25}
+.rm .o{font-family:var(--serif);font-size:15.5px;color:var(--ink-2);margin-top:3px}
+.rm .time{font-size:14px;color:var(--ink-2)}
+.status{justify-self:end;font-size:13px;font-weight:600;padding:4px 10px;border-radius:5px;white-space:nowrap;background:var(--rule-2);color:var(--ink-2)}
+.status.done{background:var(--accent-soft);color:var(--up)}
+.status.next{background:var(--ref-soft);color:#8a6200}
+@media (prefers-color-scheme:dark){.status.next{color:#f2c75a}}
+.rm.gate{background:repeating-linear-gradient(-45deg,var(--down-soft) 0 10px,transparent 10px 20px);border-bottom:1px solid var(--down)}
+.rm.gate .wk{color:var(--down)}
+.rm.gate .o{color:var(--ink)}
+
+.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+.tools a{display:block;padding:16px 4px;border-bottom:1px solid var(--rule);text-decoration:none;color:var(--ink)}
+.tools a:hover b{text-decoration:underline}
+.tools b{display:block;font-size:17px;font-stretch:105%}
+.tools span{font-family:var(--serif);color:var(--ink-2);font-size:15.5px}
+.howto{font-family:var(--serif);font-size:17.5px;line-height:1.7;max-width:66ch;padding-left:1.3em}
+
+/* ── Bài học ── */
+.lesson-head{padding-bottom:6px}
+.kicker{display:flex;gap:16px;font-size:14px;color:var(--ink-2);margin-bottom:12px;font-weight:600}
+.kicker span+span{color:var(--ink-3);font-weight:400}
+.goal{font-family:var(--serif);font-size:19px;line-height:1.6;max-width:62ch;margin:0 0 22px;color:var(--ink-2)}
+.toc{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;max-width:780px;counter-reset:t;border-top:1px solid var(--rule)}
+.toc li{counter-increment:t;border-bottom:1px solid var(--rule)}
+.toc a{display:flex;gap:12px;padding:10px 2px;text-decoration:none;color:var(--ink);font-size:15px}
+.toc a::before{content:counter(t);color:var(--ink-3);font-weight:600;min-width:16px}
+.toc a:hover{color:var(--accent)}
+.done-btn{margin-top:18px}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:56px;border-top:2px solid var(--ink);padding-top:18px}
+.pager a{display:block;text-decoration:none;color:var(--ink);padding:12px 0}
+.pager a small{display:block;font-size:13px;color:var(--ink-3);margin-bottom:2px}
+.pager a b{font-size:18px;font-stretch:108%}
+.pager a.next{text-align:right}
+.pager a:hover b{color:var(--accent)}
+
+/* ── Máy tính ── */
+.calc{font-family:var(--sans);background:var(--surface);border:1px solid var(--rule);border-radius:12px;margin:26px 0;overflow:hidden;max-width:820px}
+.calc h4{margin:0;padding:12px 18px;font-size:15.5px;font-weight:700;background:var(--floor-soft);border-bottom:1px solid var(--rule);display:flex;align-items:center;gap:10px}
+.calc h4::before{content:"";width:14px;height:14px;border-radius:3px;background:var(--floor);box-shadow:5px 5px 0 -1px var(--ref)}
+.fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;padding:16px 18px 4px}
+.fields label,.jform label{font-size:13px;font-weight:500;color:var(--ink-2);display:flex;flex-direction:column;gap:5px}
+input,select,textarea{font:16px var(--sans);font-variant-numeric:tabular-nums;padding:9px 11px;border:1px solid var(--rule);border-radius:7px;background:var(--page);color:var(--ink);width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--floor);box-shadow:0 0 0 3px var(--floor-soft);background:var(--surface)}
+.out{margin:14px 18px 18px;padding:6px 16px;border-radius:9px;background:var(--page)}
+.out .row{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px solid var(--rule-2);font-size:15px}
+.out .row span:last-child{font-weight:600;text-align:right}
+.out .row:last-of-type{border-bottom:none}
+.out table{width:100%;border-collapse:collapse;margin:8px 0;font-size:14.5px}
+.out th{text-align:left;font-size:12.5px;color:var(--ink-3);font-weight:600;padding:6px 6px;border-bottom:1px solid var(--rule)}
+.out td{padding:8px 6px;border-bottom:1px solid var(--rule-2)}
+.out td:nth-child(n+2),.out th:nth-child(n+2){text-align:right}
+.pos{color:var(--up)!important}.neg{color:var(--down)!important}
+.ref{color:var(--ref)!important}.ceil{color:var(--ceil)!important}.floor{color:var(--floor)!important}
+.hint{font-size:13px;color:var(--ink-3);padding:8px 0 10px;line-height:1.5}
+
+/* ── Quiz ── */
+.quiz{max-width:780px}
+.q{border-top:1px solid var(--rule);padding:22px 0 18px}
+.q p.qt{font-size:17px;font-weight:600;margin:0 0 12px;line-height:1.45}
+.q p.qt span{color:var(--ink-3);margin-right:8px}
+.opt{display:flex;gap:12px;width:100%;text-align:left;font:15.5px/1.45 var(--sans);padding:11px 14px;margin:7px 0;border:1px solid var(--rule);border-radius:8px;background:var(--surface);color:var(--ink);cursor:pointer}
+.opt b{color:var(--ink-3);min-width:16px}
+.opt:hover:not(:disabled){border-color:var(--floor);background:var(--floor-soft)}
+.opt.right{border-color:var(--up);background:var(--accent-soft)}
+.opt.right b{color:var(--up)}
+.opt.wrong{border-color:var(--down);background:var(--down-soft)}
+.opt.wrong b{color:var(--down)}
 .opt:disabled{cursor:default}
-.explain{margin-top:8px;font-size:14.5px;padding:8px 12px;border-left:4px solid var(--brand);background:var(--brand-2);border-radius:6px}
-.score{font-weight:700;font-size:17px}
+.opt:disabled:not(.right):not(.wrong){opacity:.6}
+.explain{font-family:var(--serif);font-size:16.5px;line-height:1.6;margin-top:10px;padding:2px 0 2px 16px;border-left:3px solid var(--up)}
+.explain.no{border-left-color:var(--down)}
+.score{border-top:2px solid var(--ink);padding:18px 0;font-size:17px;font-weight:600;display:flex;flex-wrap:wrap;align-items:center;gap:14px}
 
-/* Thuật ngữ, checklist, nhật ký */
-.search{max-width:420px;margin:8px 0 14px}
-dl.gl{margin:0}
-dl.gl div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0}
+/* ── Thuật ngữ, checklist, nhật ký ── */
+.search{max-width:440px;margin:6px 0 18px}
+dl.gl{margin:0;border-top:2px solid var(--ink);max-width:820px}
+dl.gl div{display:grid;grid-template-columns:220px 1fr;gap:18px;padding:13px 2px;border-bottom:1px solid var(--rule)}
 dl.gl dt{font-weight:700}
-dl.gl dd{margin:2px 0 0;color:var(--ink)}
-.check{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0;cursor:pointer}
-.check input{margin-top:5px;width:18px;height:18px;accent-color:var(--brand)}
-.check.on{border-color:var(--up)}
-.jform{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
-.jform label{font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:4px}
+dl.gl dd{margin:0;font-family:var(--serif);font-size:16.5px;color:var(--ink-2)}
+.checks{max-width:760px;border-top:2px solid var(--ink)}
+.check{display:flex;gap:14px;align-items:flex-start;padding:14px 2px;border-bottom:1px solid var(--rule);cursor:pointer;font-size:16px}
+.check input{margin-top:3px;width:20px;height:20px;flex:none;accent-color:var(--up);padding:0}
+.check.on span{color:var(--ink-2)}
+.meter{display:flex;gap:4px;margin:18px 0 8px;max-width:760px}
+.meter i{flex:1;height:8px;border-radius:2px;background:var(--rule)}
+.meter i.on{background:var(--up)}
+.jform{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px;background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:18px;max-width:900px}
 .jform .wide{grid-column:1/-1}
-.jtable td,.jtable th{font-size:13.5px;white-space:nowrap}
-.jtable td.reason{white-space:normal;min-width:200px}
-.del{border:none;background:none;color:var(--down);cursor:pointer;font-size:16px}
+.jtable{width:100%;border-collapse:collapse;margin:22px 0;font-size:14px;display:block;overflow-x:auto;border-top:2px solid var(--ink)}
+.jtable th{text-align:left;color:var(--ink-3);font-weight:600;font-size:12.5px;padding:10px 10px;border-bottom:1px solid var(--rule);white-space:nowrap}
+.jtable td{padding:10px;border-bottom:1px solid var(--rule-2);white-space:nowrap}
+.jtable td.reason{white-space:normal;min-width:220px}
+.del{border:none;background:none;color:var(--down);cursor:pointer;font-size:15px}
+.empty{font-family:var(--serif);color:var(--ink-2);font-size:17px;margin-top:20px}
 
+/* ── Điện thoại ── */
+@media(max-width:1000px){
+  .hero{grid-template-columns:1fr;gap:28px}
+}
 @media(max-width:900px){
   .layout{grid-template-columns:1fr}
   .menu-btn{display:block}
-  .sidebar{position:fixed;left:0;top:53px;width:280px;background:var(--card);z-index:30;transform:translateX(-100%);transition:transform .2s;box-shadow:2px 0 12px rgba(0,0,0,.12)}
+  .sidebar{position:fixed;left:0;top:58px;width:290px;background:var(--page);z-index:30;transform:translateX(-102%);transition:transform .2s;box-shadow:6px 0 24px rgba(0,0,0,.18)}
   .sidebar.open{transform:none}
-  main{padding:20px 16px 50px}
-  h1{font-size:25px}
-  .footer{padding:18px 16px 40px}
+  main{padding:28px 18px 60px}
+  .footer{padding:20px 18px 40px}
+  .rm{grid-template-columns:72px minmax(0,1fr);gap:4px 14px}
+  .rm .time{grid-column:2}
+  .rm .status{grid-column:2;justify-self:start}
+  .tools{grid-template-columns:1fr}
+  .toc{grid-template-columns:1fr}
+  dl.gl div{grid-template-columns:1fr;gap:2px}
+  .bar{width:60px}
+  .prose{font-size:17px}
 }
-@media print{.topbar,.sidebar,.calc,.quiz,.pager,.menu-btn{display:none}.layout{display:block}}
 @media(max-width:520px){
-  .brand{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .progress-mini{font-size:12px}
+  .brand{font-size:15px}
+  .progress-mini .lbl{display:none}
+  .cells{grid-template-columns:repeat(2,1fr)}
+  .pager{grid-template-columns:1fr}
+  .pager a.next{text-align:left}
 }
+@media print{.topbar,.sidebar,.calc,.quiz,.pager,.menu-btn,.board{display:none}.layout{display:block}.footer{padding:20px}}
 
 </style>
 </head>
 <body>
 <header class="topbar">
   <button class="menu-btn" id="menuBtn" aria-label="Mở menu">☰</button>
-  <a href="#" class="brand"><span class="logo">▲</span> Học đọc chỉ số chứng khoán</a>
+  <a href="#" class="brand"><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span><span>Học đọc chỉ số chứng khoán</span></a>
   <div class="progress-mini" id="progressMini" title="Tiến độ học"></div>
 </header>
 
@@ -162,7 +268,7 @@ dl.gl dd{margin:2px 0 0;color:var(--ink)}
 </div>
 
 <footer class="footer">
-  <p><b>Lưu ý:</b> nội dung chỉ nhằm mục đích học tập, không phải khuyến nghị đầu tư. Số liệu ví dụ lấy từ nguồn công khai, cập nhật đến <span id="updated"></span>; hãy kiểm tra lại trước khi dùng. Tiến độ, checklist và nhật ký chỉ lưu trên trình duyệt của bạn.</p>
+  <p>Nội dung chỉ nhằm mục đích học tập, không phải khuyến nghị đầu tư. Số liệu ví dụ lấy từ nguồn công khai, cập nhật đến <span id="updated"></span>; hãy kiểm tra lại trước khi dùng. Tiến độ, checklist và nhật ký chỉ lưu trên trình duyệt của bạn.</p>
 </footer>
 
 <script>
@@ -205,7 +311,7 @@ window.COURSE = {
   <li><b>VN30 / VN100</b>: 30 và 100 mã lớn, thanh khoản cao nhất. Quỹ ETF và hợp đồng tương lai bám theo các rổ này. Danh sách được xem xét lại định kỳ.</li>
   <li><b>Độ rộng thị trường</b>: số mã tăng so với số mã giảm. Luôn đọc kèm chỉ số.</li>
 </ul>
-<div class="example"><div class="ex-tag">Ví dụ thực tế · 16/12/2026</div>
+<div class="example"><div class="ex-tag">Ví dụ thực tế, 16/12/2026</div>
 <p>VN-Index giảm 1,58 điểm (−0,10%) xuống 1.657,60 điểm, nhưng có tới 202 mã tăng giá, áp đảo số mã giảm. Thanh khoản HOSE đạt 12.315 tỷ đồng, thấp hơn bình quân 20 phiên.</p>
 <p><b>Cách đọc:</b> chỉ số đỏ nhưng phần lớn cổ phiếu xanh, tức áp lực bán dồn vào vài mã vốn hóa lớn. Thanh khoản thấp cho thấy dòng tiền vẫn đứng ngoài, chưa phải tín hiệu tăng mạnh.</p>
 <span class="src">Nguồn: <a href="https://index.vn/tin-tuc/chung-khoan-ngay-16-12-vn-index-giam-nhe-202-ma-tang-gia-ap-dao" target="_blank" rel="noopener">Index.vn</a></span></div>`
@@ -260,7 +366,7 @@ window.COURSE = {
 <p>Khi doanh nghiệp chia cổ tức, có hai ngày cần nhớ: <b>ngày đăng ký cuối cùng</b> (ai có tên trong danh sách cổ đông ngày này thì được nhận) và <b>ngày giao dịch không hưởng quyền (GDKHQ)</b>, thường trước đó 1 ngày làm việc. Mua từ ngày GDKHQ trở đi thì không được nhận đợt cổ tức đó.</p>
 <p>Vào ngày GDKHQ, giá tham chiếu bị điều chỉnh giảm. Công thức gần đúng:</p>
 <div class="formula">Giá điều chỉnh = (Giá trước GDKHQ − cổ tức tiền mỗi cổ phiếu) ÷ (1 + tỷ lệ cổ tức cổ phiếu)</div>
-<div class="example"><div class="ex-tag">Ví dụ thực tế · BID, 8/12/2026</div>
+<div class="example"><div class="ex-tag">Ví dụ thực tế, BID, 8/12/2026</div>
 <p>BIDV chia cổ tức bằng cổ phiếu tỷ lệ 100:17,9636, tức sở hữu 100 cổ được nhận thêm khoảng 18 cổ. Ngày GDKHQ là 8/12/2026, ngày đăng ký cuối cùng 9/12/2026.</p>
 <p>Nếu giá trước đó khoảng 30.000 đồng, giá tham chiếu sau điều chỉnh khoảng 30.000 ÷ 1,18 ≈ 25.400 đồng. <b>Đây không phải lỗ</b>: số cổ phiếu của bạn tăng thêm khoảng 18%, bù lại phần giá giảm.</p>
 <span class="src">Nguồn: <a href="https://thitruongtaichinhtiente.vn/bidv-chot-ngay-tra-co-tuc-bang-co-phieu-von-dieu-le-du-kien-tang-len-gan-91-800-ty-dong-87496.html" target="_blank" rel="noopener">Thị trường Tài chính Tiền tệ</a>, <a href="https://cafef.vn/ngay-mai-ngan-hang-lon-nhat-viet-nam-chot-quyen-tra-co-tuc-188261208103104645.chn" target="_blank" rel="noopener">CafeF</a></span></div>
@@ -362,7 +468,7 @@ window.COURSE = {
   <li><b>Lợi nhuận từ hoạt động kinh doanh</b> so với lợi nhuận bất thường.</li>
   <li><b>So lợi nhuận sau thuế với dòng tiền kinh doanh</b>: trong dài hạn hai con số nên đi cùng chiều.</li>
 </ol>
-<div class="example"><div class="ex-tag">Ví dụ thực tế · SAB (Sabeco), 9 tháng 2026</div>
+<div class="example"><div class="ex-tag">Ví dụ thực tế, SAB (Sabeco), 9 tháng 2026</div>
 <ul>
   <li>Bước 1: doanh thu thuần hơn 20.029 tỷ đồng, tăng 5,13%. Nhưng doanh thu bia quý 3 tăng chủ yếu nhờ <b>tăng giá bán</b>, sản lượng gần như không đổi; riêng năm 2026 Sabeco tăng giá 3 lần (tháng 4, 5 và 10).</li>
   <li>Bước 2: biên lợi nhuận gộp duy trì trên 38%, rất cao so với ngành.</li>
@@ -379,7 +485,7 @@ window.COURSE = {
 <div class="formula">Thay đổi % = (Kỳ này − Kỳ trước) ÷ Kỳ trước</div>
 <p><b>Phân tích dọc</b> tính tỷ trọng của mỗi khoản mục, ví dụ chi phí bán hàng ÷ doanh thu, hay hàng tồn kho ÷ tổng tài sản. Phân tích dọc giúp so sánh hai công ty khác quy mô.</p>
 <div class="note">Luôn so <b>cùng kỳ</b>: 9 tháng năm nay với 9 tháng năm trước. So 9 tháng với cả năm sẽ ra con số % sai lệch.</div>
-<div class="example"><div class="ex-tag">Ví dụ phân tích dọc · SAB và BHN, 9 tháng 2026</div>
+<div class="example"><div class="ex-tag">Ví dụ phân tích dọc, SAB và BHN, 9 tháng 2026</div>
 <table>
 <thead><tr><th></th><th>SAB (Sabeco)</th><th>BHN (Habeco)</th></tr></thead>
 <tbody>
@@ -453,7 +559,7 @@ window.COURSE = {
   <li><b>P/B</b> hợp với ngân hàng, bảo hiểm, chứng khoán (tài sản chủ yếu là tiền và tài sản tài chính). Kém ý nghĩa với công ty công nghệ, dịch vụ.</li>
   <li><b>Pha loãng</b>: phát hành thêm cổ phiếu làm EPS giảm dù lợi nhuận không đổi. Ví dụ BID chia cổ tức cổ phiếu khoảng 18% thì EPS giảm khoảng 15%.</li>
 </ul>
-<div class="example"><div class="ex-tag">Ví dụ thực tế · SAB, tháng 11/2026</div>
+<div class="example"><div class="ex-tag">Ví dụ thực tế, SAB, tháng 11/2026</div>
 <p>SSI tính SAB đang có P/E dự phóng 2026 khoảng 12,3 lần, thấp hơn mức trung bình 5 năm khoảng 20 lần. Dù rẻ so với lịch sử, SSI vẫn khuyến nghị trung lập vì chưa có yếu tố hỗ trợ trong ngắn hạn.</p>
 <p><b>Bài học:</b> rẻ so với lịch sử chưa đủ để giá tăng. Cần chất xúc tác (lợi nhuận bứt phá, dòng tiền mới...).</p>
 <span class="src">Nguồn: <a href="https://stockbiz.vn/tin-tuc/sab-vi-sao-co-phieu-sab-chua-duoc-tai-dinh-gia-tro-lai/41745877" target="_blank" rel="noopener">Stockbiz</a></span></div>
@@ -469,7 +575,7 @@ window.COURSE = {
   <li><b>ROA</b>: hiệu quả dùng toàn bộ tài sản. Ngân hàng thường chỉ 1–2% vì dùng đòn bẩy rất lớn.</li>
   <li><b>ROE cao nhờ vay nhiều</b> thì rủi ro hơn ROE cao nhờ biên lợi nhuận cao. Phân tách đơn giản: ROE = Biên lãi ròng × Vòng quay tài sản × Đòn bẩy (tổng tài sản ÷ vốn chủ).</li>
 </ul>
-<div class="example"><div class="ex-tag">Ví dụ thực tế · VCB, tháng 11/2026</div>
+<div class="example"><div class="ex-tag">Ví dụ thực tế, VCB, tháng 11/2026</div>
 <p>ROE của Vietcombank giảm từ 24,4% năm 2022 xuống 17,5%. Thị trường vì thế không còn trả mức P/B trên 3 lần như trước: P/B lùi về khoảng 1,7 lần, thấp nhất hơn một thập kỷ.</p>
 <p><b>Bài học:</b> ROE quyết định mức P/B hợp lý. ROE giảm thì P/B "xứng đáng" cũng giảm, dù doanh nghiệp vẫn lãi kỷ lục.</p>
 <span class="src">Nguồn: <a href="https://vnbusiness.vn/loi-nhuan-lap-ky-luc-co-phieu-vietcombank-van-giam-gan-33.html" target="_blank" rel="noopener">VnBusiness</a></span></div>`
@@ -485,7 +591,7 @@ window.COURSE = {
 <tr><td>Tỷ suất cổ tức</td><td>Cổ tức tiền mỗi năm ÷ giá cổ phiếu</td><td>So với lãi tiết kiệm; xem doanh nghiệp có duy trì được không</td></tr>
 <tr><td>EV/EBITDA</td><td>(Vốn hóa + nợ vay − tiền) ÷ EBITDA</td><td>Dùng khi so doanh nghiệp có mức nợ khác nhau</td></tr>
 </tbody></table>
-<div class="example"><div class="ex-tag">Ví dụ thực tế · HHV và BID</div>
+<div class="example"><div class="ex-tag">Ví dụ thực tế, HHV và BID</div>
 <ul>
   <li><b>HHV</b>: TCBS cho rằng P/E khoảng 7,4 lần là vùng hợp lý để tích lũy cho trung – dài hạn. Nhưng HHV là nhà thầu hạ tầng nợ vay nhiều, nên phải xem thêm nợ vay / vốn chủ và chi phí lãi vay trước khi coi là "rẻ".</li>
   <li><b>BID</b>: MBS tính cuối tháng 11/2026 BID có P/E khoảng 6,6 lần, P/B khoảng 1,13 lần, rẻ hơn VCB nhiều. Lý do nằm ở chất lượng tài sản (xem tuần 4).</li>
@@ -632,7 +738,7 @@ window.COURSE = {
         {
           h: "Ví dụ: đọc biểu đồ HHV (tháng 7–12/2026)",
           html: `
-<div class="example"><div class="ex-tag">Ví dụ thực tế · HHV</div>
+<div class="example"><div class="ex-tag">Ví dụ thực tế, HHV</div>
 <ul>
   <li><b>Xu hướng:</b> giá giảm từ khoảng 11,3 (tháng 7) về khoảng 8,6 (tháng 10), hồi lên gần 10 (tháng 11), rồi quay về 8,7–9,0 trong tháng 12. Các đỉnh sau thấp hơn đỉnh trước, nên xu hướng trung hạn vẫn giảm.</li>
   <li><b>Hỗ trợ:</b> vùng 8,6–8,7, nơi giá đã bật lên ở tháng 10 và nhiều lần trong tháng 12.</li>
@@ -640,7 +746,7 @@ window.COURSE = {
   <li><b>Khối lượng:</b> phiên 16/12 chỉ khoảng 1,05 triệu cổ, thấp hơn nhiều phiên trước, nên nhịp tăng nhẹ hôm đó chưa đáng tin.</li>
 </ul>
 <p><b>Kết luận kỹ thuật:</b> nếu mua thì mua gần hỗ trợ, đặt cắt lỗ ngay dưới hỗ trợ (khoảng 8,55), chốt lời trước kháng cự (khoảng 9,50).</p></div>
-<div class="example"><div class="ex-tag">Ví dụ thực tế · VN-Index giữa tháng 12/2026</div>
+<div class="example"><div class="ex-tag">Ví dụ thực tế, VN-Index giữa tháng 12/2026</div>
 <p>Các công ty chứng khoán cho rằng VN-Index đang giằng co, bị chặn dưới đường MA20 quanh 1.667 điểm. Kafi khuyên duy trì tỷ trọng tiền mặt cao, hạn chế giải ngân khi chỉ số chưa vượt vùng 1.660–1.670.</p>
 <span class="src">Nguồn: <a href="https://www.tinnhanhchungkhoan.vn/nhan-dinh-thi-truong-phien-giao-dich-ngay-1712-cho-doi-dong-tien-quay-tro-lai-post403338.html" target="_blank" rel="noopener">Đầu tư Chứng khoán</a></span></div>`
         },
@@ -737,7 +843,7 @@ window.COURSE = {
           options: ["100.000 đ", "khoảng 91.750 đ", "khoảng 96.000 đ", "khoảng 85.000 đ"], a: 1,
           explain: "Vốn = 2.000.000 + 3.000 phí = 2.003.000. Thu về = 2.100.000 × 0,9975 = 2.094.750. Lãi ròng = 91.750 đ." },
         { q: "Kế hoạch: chốt lời +6%, cắt lỗ −8%. Tỷ lệ lãi/rủi ro là bao nhiêu và có ổn không?",
-          options: ["0,75 — không ổn, lỗ khi sai lớn hơn lãi khi đúng", "1,33 — tốt", "6 — rất tốt", "Không tính được"], a: 0,
+          options: ["0,75, không ổn vì lỗ khi sai lớn hơn lãi khi đúng", "1,33, tốt", "6, rất tốt", "Không tính được"], a: 0,
           explain: "6 ÷ 8 = 0,75. Bạn phải đúng rất nhiều lần mới có lãi. Nên kéo cắt lỗ gần hơn hoặc đặt mục tiêu xa hơn." },
         { q: "Giá chạm mức cắt lỗ. Bạn nên làm gì?",
           options: ["Mua thêm để bình quân giá", "Chờ gỡ vì doanh nghiệp vẫn tốt", "Bán theo kế hoạch", "Chuyển sang margin"], a: 2,
@@ -763,7 +869,7 @@ window.COURSE = {
           h: "Đọc báo cáo phân tích của công ty chứng khoán",
           html: `
 <p>Mỗi báo cáo có năm phần cần đọc: <b>khuyến nghị</b> (Mua, Khả quan, Nắm giữ, Theo dõi, Bán), <b>giá mục tiêu</b> và mức tăng kỳ vọng (upside), <b>phương pháp định giá</b> (P/E, P/B, DCF), <b>giả định dự báo</b> (doanh thu, biên lợi nhuận, lãi suất), và <b>ngày phát hành</b>.</p>
-<div class="example"><div class="ex-tag">Ví dụ thực tế · giá mục tiêu không phải lời hứa</div>
+<div class="example"><div class="ex-tag">Ví dụ thực tế, giá mục tiêu không phải lời hứa</div>
 <ul>
   <li><b>POW</b>: ngày 28/8/2026, SHS khuyến nghị tăng tỷ trọng với giá mục tiêu 18.000 đồng khi giá là 13.150. Đến giữa tháng 12, giá vẫn quanh 12.800, thậm chí thấp hơn lúc ra báo cáo.</li>
   <li><b>CTD</b>: các CTCK dự báo lợi nhuận 2027 của Coteccons chênh nhau từ 856 đến 1.103 tỷ đồng. Khoảng chênh này chính là mức bất định của dự báo.</li>
@@ -1021,8 +1127,8 @@ window.COURSE = {
     let answered = 0, right = 0;
     // Xáo thứ tự đáp án mỗi lần làm để không học thuộc vị trí
     const questions = source.map((q) => { const order = shuffle(q.options.map((_, i) => i)); return Object.assign({}, q, { options: order.map((i) => q.options[i]), a: order.indexOf(q.a) }); });
-    host.innerHTML = questions.map((q, i) => `<div class="q" data-i="${i}"><p class="qt">Câu ${i + 1}. ${esc(q.q)}</p>${q.options.map((o, j) => `<button class="opt" data-j="${j}">${String.fromCharCode(65 + j)}. ${esc(o)}</button>`).join("")}</div>`).join("") +
-      `<div class="card score" aria-live="polite">Trả lời hết các câu để xem điểm.</div>`;
+    host.innerHTML = questions.map((q, i) => `<div class="q" data-i="${i}"><p class="qt"><span>${i + 1}</span>${esc(q.q)}</p>${q.options.map((o, j) => `<button class="opt" data-j="${j}"><b>${String.fromCharCode(65 + j)}</b><span>${esc(o)}</span></button>`).join("")}</div>`).join("") +
+      `<div class="score" aria-live="polite">Trả lời hết ${questions.length} câu để xem điểm.</div>`;
     $$(".q", host).forEach((box) => {
       const q = questions[+box.dataset.i];
       $$(".opt", box).forEach((b) => b.addEventListener("click", () => {
@@ -1030,7 +1136,7 @@ window.COURSE = {
         $$(".opt", box).forEach((x) => { x.disabled = true; if (+x.dataset.j === q.a) x.classList.add("right"); });
         if (j !== q.a) b.classList.add("wrong"); else right++;
         answered++;
-        box.insertAdjacentHTML("beforeend", `<div class="explain"><b>${j === q.a ? "Chính xác." : "Chưa đúng."}</b> ${esc(q.explain)}</div>`);
+        box.insertAdjacentHTML("beforeend", `<div class="explain${j === q.a ? "" : " no"}"><b>${j === q.a ? "Chính xác." : "Chưa đúng."}</b> ${esc(q.explain)}</div>`);
         if (answered === questions.length) {
           const s = right / questions.length, pass = s >= 0.8;
           if (key) {
@@ -1038,9 +1144,9 @@ window.COURSE = {
             if (pass) memory.done[key] = true;
             save(); renderNav(); renderProgress();
           }
-          $(".score", host).innerHTML = `Bạn đúng ${right}/${questions.length} câu (${Math.round(s * 100)}%). ` +
-            (pass ? "Đạt yêu cầu, có thể chuyển sang bài tiếp theo." : "Nên đọc lại phần giải thích rồi làm lại (cần từ 80%).") +
-            ` <button class="btn ghost" id="retry">Làm lại</button>`;
+          $(".score", host).innerHTML = `<span class="${pass ? "pos" : "neg"}">Đúng ${right}/${questions.length} câu, ${Math.round(s * 100)}%.</span><span style="font-weight:400">` +
+            (pass ? "Đạt yêu cầu, có thể học chặng tiếp theo." : "Cần từ 80%. Đọc lại phần giải thích rồi làm lại.") +
+            `</span><button class="btn ghost" id="retry">Làm lại</button>`;
           $("#retry", host).addEventListener("click", () => renderQuiz(host, key ? source : shuffle(allQuestions()).slice(0, 15), key));
         }
       }));
@@ -1056,79 +1162,120 @@ window.COURSE = {
   ];
   function renderNav() {
     const cur = location.hash.slice(1) || "";
-    let h = `<h4>Bắt đầu</h4><a href="#" class="${cur === "" ? "active" : ""}">🏠 Trang chủ &amp; lộ trình</a><h4>Lộ trình 8 tuần</h4>`;
-    C.modules.forEach((m) => { h += `<a href="#${m.id}" class="${cur === m.id ? "active" : ""}"><span class="wk">${m.week}</span><span>${m.title}</span>${memory.done[m.id] ? '<span class="done-dot">✓</span>' : ""}</a>`; });
+    const page = cur.split("/")[0];
+    const next = C.modules.find((m) => !memory.done[m.id]);
+    let h = `<a href="#" class="tool${page === "" ? " active" : ""}">Trang chủ và lộ trình</a><h4>Lộ trình 8 tuần</h4>`;
+    C.modules.forEach((m) => { const st = memory.done[m.id] ? "done" : m === next ? "next" : ""; h += `<a href="#${m.id}" class="${page === m.id ? "active" : ""}"><span class="wk">${m.week}</span><span>${m.title}</span><span class="dot ${st}" title="${st === "done" ? "Đã xong" : st === "next" ? "Học tiếp" : "Chưa học"}"></span></a>`; });
     h += `<h4>Công cụ</h4>`;
-    PAGES.forEach(([id, t]) => { h += `<a href="#${id}" class="${cur === id ? "active" : ""}">${t}</a>`; });
+    PAGES.forEach(([id, t]) => { h += `<a href="#${id}" class="tool${page === id ? " active" : ""}">${t}</a>`; });
     $("#sidebar").innerHTML = h;
   }
   function renderProgress() {
     const n = C.modules.filter((m) => memory.done[m.id]).length;
-    $("#progressMini").textContent = `Đã xong ${n}/${C.modules.length} chặng`;
+    $("#progressMini").innerHTML = `<span class="lbl">Đã xong</span> ${n}/${C.modules.length}<span class="bar"><i style="width:${(n / C.modules.length) * 100}%"></i></span>`;
   }
 
   /* ── Trang ── */
+  /* Bảng giá HHV ở trang chủ: bấm từng ô để xem giải thích */
+  const BOARD = [
+    ["c-ceil", "Trần", "9,52", "Giá cao nhất được phép khớp trong phiên: tham chiếu 8,90 × 1,07 rồi làm tròn xuống theo bước giá. Trên bảng giá luôn có màu tím."],
+    ["c-ref", "Tham chiếu", "8,90", "Giá đóng cửa phiên trước, là mốc để tính trần, sàn và màu của mọi con số khác. Màu vàng."],
+    ["c-floor", "Sàn", "8,28", "Giá thấp nhất được phép trong phiên: 8,90 × 0,93 rồi làm tròn lên. Màu xanh lam."],
+    ["c-up tick", "Giá khớp", "8,99", "Giá giao dịch gần nhất. Cao hơn tham chiếu nên có màu xanh lá. Đơn vị là nghìn đồng: 8,99 nghĩa là 8.990 đồng một cổ phiếu."],
+    ["c-up", "Thay đổi", "+1,01%", "So với tham chiếu: (8,99 − 8,90) ÷ 8,90 ≈ +1,01%."],
+    ["", "Tổng khối lượng", "1,05 tr", "Số cổ phiếu đã khớp trong phiên. Phiên này thấp hơn nhiều phiên trước, nên nhịp tăng nhẹ chưa đáng tin."],
+    ["wide", "Dư mua / dư bán", "20,5k / 148,5k", "Lệnh đang chờ khớp ở hai phía. Dư bán gấp khoảng 7 lần dư mua: bên bán đang áp đảo, không cần vội mua đuổi."]
+  ];
+  const DEPTH = ["Độ sâu bên mua: 8,96 · 8,95 · 8,94", "Độ sâu bên bán: 8,99 · 9,00 · 9,01"];
+  const DEPTH_TXT = [
+    "Ba mức giá có người chờ mua tốt nhất. Đặt lệnh mua LO quanh đây (ví dụ 8,95) thay vì mua ở giá bán để tiết kiệm phần chênh lệch.",
+    "Ba mức giá có người chờ bán tốt nhất. Ở 9,00 có khoảng 109.000 cổ chờ bán, một \"bức tường\" giá khó vượt trong ngắn hạn."
+  ];
   function home() {
     const nQ = allQuestions().length;
     const done = C.modules.filter((m) => memory.done[m.id]).length;
     const next = C.modules.find((m) => !memory.done[m.id]);
-    let steps = "";
-    C.modules.forEach((m, i) => {
-      if (m.id === "tuan-7-8") steps += `<div class="step gate"><div class="wk">Cổng kiểm tra</div><div class="t">Chỉ dùng tiền thật khi…</div><div class="o">làm đúng bài tập các tuần trước, đạt từ 80% ở mọi bài kiểm tra, và tự tính được lỗ tối đa của lệnh định đặt.</div></div>`;
-      steps += `<a class="step${memory.done[m.id] ? " done" : ""}" href="#${m.id}"><span class="meta">${m.time}${memory.done[m.id] ? " · ✓ đã xong" : ""}</span><div class="wk">${m.week}</div><div class="t">${m.title}</div><div class="o">Đầu ra: ${m.outcome}</div></a>`;
+    let rows = "";
+    C.modules.forEach((m) => {
+      if (m.id === "tuan-7-8") rows += `<div class="rm gate"><span class="wk">Cổng kiểm tra</span><div><div class="t">Chưa dùng tiền thật trước bước này</div><div class="o">Qua được khi bạn đạt từ 80% ở mọi bài kiểm tra trước và tự tính được lỗ tối đa của lệnh định đặt.</div></div><span></span><span></span></div>`;
+      const st = memory.done[m.id] ? ["done", "Đã xong"] : m === next ? ["next", "Học tiếp"] : ["", "Chưa học"];
+      rows += `<a class="rm" href="#${m.id}"><span class="wk">${m.week}</span><div><div class="t">${m.title}</div><div class="o">${m.outcome}</div></div><span class="time">${m.time}</span><span class="status ${st[0]}">${st[1]}</span></a>`;
     });
-    return `<section class="hero"><h1>Học đọc chỉ số chứng khoán từ con số 0</h1>
-<p class="lead">Lộ trình 8 tuần cho người mới, đi từ bảng giá, báo cáo tài chính, chỉ số định giá, chỉ số ngân hàng, phân tích kỹ thuật đến quản trị rủi ro. Mỗi bài có giải thích chi tiết, ví dụ số liệu thật trên thị trường Việt Nam, máy tính để tự thử và bài kiểm tra có đáp án.</p>
-<div class="btn-row"><a class="btn" href="#${next ? next.id : C.modules[0].id}">${done ? "Học tiếp: " + (next ? next.week : "ôn lại") : "Bắt đầu Tuần 1"}</a><a class="btn ghost" href="#may-tinh">Mở máy tính chỉ số</a></div>
-<div class="stats"><div class="stat"><b>${C.modules.length}</b><span>chặng học</span></div><div class="stat"><b>${C.modules.reduce((s, m) => s + m.sections.length, 0)}</b><span>bài giảng</span></div><div class="stat"><b>${nQ}</b><span>câu hỏi có giải thích</span></div><div class="stat"><b>${Object.keys(CALCS).length}</b><span>máy tính</span></div><div class="stat"><b>${done}/${C.modules.length}</b><span>bạn đã hoàn thành</span></div></div></section>
-<h2>Lộ trình</h2><p>Học theo thứ tự. Mỗi chặng kết thúc bằng bài kiểm tra ngắn; đạt từ 80% thì chặng được đánh dấu hoàn thành.</p>
-<div class="roadmap">${steps}</div>
+    const cells = BOARD.map((c, i) => `<button class="cell ${c[0]}" data-b="${i}" aria-pressed="false"><small>${c[1]}</small><strong>${c[2]}</strong></button>`).join("");
+    return `<section class="hero">
+<div>
+<h1>Học đọc chỉ số chứng khoán</h1>
+<p class="lede">Tám tuần để tự đọc được bảng giá, báo cáo tài chính và các chỉ số định giá, rồi tính trước lãi lỗ cho từng lệnh, trước khi bỏ tiền thật vào thị trường.</p>
+<div class="btn-row"><a class="btn" href="#${next ? next.id : C.modules[0].id}">${done ? (next ? "Học tiếp " + next.week : "Ôn lại từ đầu") : "Bắt đầu Tuần 1"}</a><a class="btn ghost" href="#may-tinh">Mở máy tính chỉ số</a></div>
+<div class="facts"><span><b>${C.modules.reduce((s, m) => s + m.sections.length, 0)}</b> bài giảng</span><span><b>${nQ}</b> câu hỏi có giải thích</span><span><b>${Object.keys(CALCS).length}</b> máy tính</span><span>Số liệu cập nhật <b>${C.updated}</b></span></div>
+</div>
+<div class="board" aria-label="Bảng giá mẫu HHV">
+<div class="board-head"><b>HHV</b><span>Bảng giá phiên 16/12/2026</span></div>
+<div class="cells">${cells}</div>
+<div class="depth">${DEPTH.map((d, i) => `<button class="cell ${i ? "c-down" : "c-up"}" data-d="${i}" aria-pressed="false"><small>${d.split(":")[0]}</small><strong>${d.split(": ")[1]}</strong></button>`).join("")}</div>
+<div class="board-explain" aria-live="polite">Bấm vào một ô bất kỳ để xem nó nghĩa là gì. Đây là bài đầu tiên của Tuần 1.</div>
+<div class="board-foot">Số liệu thật từ bảng giá HHV ngày 16/12/2026, dùng làm ví dụ trong bài học.</div>
+</div>
+</section>
+<h2>Lộ trình</h2>
+<div class="roadmap">${rows}</div>
 <h2>Công cụ đi kèm</h2>
-<div class="tools-grid">
-<a href="#may-tinh"><b>Máy tính chỉ số</b><span>Trần/sàn, GDKHQ, tăng trưởng, P/E, P/B, ROE, lãi lỗ sau phí, 5 kịch bản, phân bổ vốn</span></a>
-<a href="#checklist"><b>Checklist trước khi mua</b><span>10 câu tự hỏi trước mỗi lệnh</span></a>
-<a href="#nhat-ky"><b>Nhật ký giao dịch</b><span>Ghi lý do, điểm chốt lời, cắt lỗ; xuất ra file CSV</span></a>
-<a href="#thuat-ngu"><b>Thuật ngữ</b><span>${C.glossary.length} thuật ngữ, có ô tìm kiếm</span></a>
-<a href="#kiem-tra"><b>Kiểm tra tổng hợp</b><span>15 câu ngẫu nhiên từ mọi chặng</span></a>
+<div class="tools">
+<a href="#may-tinh"><b>Máy tính chỉ số</b><span>Trần và sàn, giá ngày không hưởng quyền, tăng trưởng, P/E, P/B, ROE, lãi lỗ sau phí, 5 kịch bản, số cổ nên mua.</span></a>
+<a href="#checklist"><b>Checklist trước khi mua</b><span>Mười câu tự hỏi. Chưa đánh dấu đủ thì chưa đặt lệnh.</span></a>
+<a href="#nhat-ky"><b>Nhật ký giao dịch</b><span>Ghi lý do, điểm chốt lời và cắt lỗ, rồi xuất ra file CSV.</span></a>
+<a href="#thuat-ngu"><b>Thuật ngữ</b><span>${C.glossary.length} thuật ngữ thường gặp, tìm nhanh bằng từ khóa.</span></a>
+<a href="#kiem-tra"><b>Kiểm tra tổng hợp</b><span>15 câu ngẫu nhiên từ mọi chặng, mỗi lần làm một bộ khác.</span></a>
 </div>
 <h2>Cách học hiệu quả</h2>
-<ol><li>Mỗi tuần dành 4–10 giờ: đọc bài, thử máy tính với số liệu thật, làm phần thực hành.</li>
-<li>Đọc ví dụ thực tế rồi tự tìm một ví dụ tương tự trên app của bạn.</li>
-<li>Chưa dùng tiền thật cho đến khi qua "cổng kiểm tra" trước Tuần 7–8.</li>
+<ol class="howto"><li>Mỗi tuần dành 4–10 giờ: đọc bài, thử máy tính với số liệu thật, làm phần thực hành cuối bài.</li>
+<li>Đọc ví dụ thực tế, rồi tự tìm một ví dụ tương tự trên app chứng khoán của bạn.</li>
+<li>Chưa dùng tiền thật cho đến khi qua cổng kiểm tra trước Tuần 7–8.</li>
 <li>Khi bắt đầu giao dịch, ghi mọi lệnh vào nhật ký, kể cả lệnh lỗ.</li></ol>`;
+  }
+  function bindBoard() {
+    const ex = $(".board-explain");
+    $$(".board .cell").forEach((b) => b.addEventListener("click", () => {
+      $$(".board .cell").forEach((x) => x.setAttribute("aria-pressed", "false"));
+      b.setAttribute("aria-pressed", "true");
+      const c = b.dataset.b != null ? BOARD[+b.dataset.b] : null;
+      ex.innerHTML = c ? `<b>${c[1]} ${c[2]}.</b> ${c[3]}` : `<b>${DEPTH[+b.dataset.d].split(":")[0]}.</b> ${DEPTH_TXT[+b.dataset.d]}`;
+    }));
   }
 
   function lesson(m) {
     const i = C.modules.indexOf(m), prev = C.modules[i - 1], next = C.modules[i + 1];
     const best = memory.best[m.id];
-    let h = `<p class="small">${m.week} · ${m.time}</p><h1>${m.title}</h1>
-<div class="goal"><b>Mục tiêu:</b> ${m.goal}</div>
-<ol class="toc">${m.sections.map((s, k) => `<li><a href="#${m.id}/${k}">${s.h}</a></li>`).join("")}<li><a href="#${m.id}/quiz">Bài kiểm tra</a></li></ol>`;
-    m.sections.forEach((s, k) => { h += `<h2 id="${m.id}-${k}">${s.h}</h2>${s.html}`; });
-    h += `<h2 id="${m.id}-quiz">Bài kiểm tra ${m.week}</h2><p>${m.quiz.length} câu. Bấm vào đáp án để xem giải thích.${best != null ? ` Điểm cao nhất của bạn: ${Math.round(best * 100)}%.` : ""}</p><div class="quiz" id="quiz"></div>
-<div class="btn-row"><button class="btn ghost" id="markDone">${memory.done[m.id] ? "✓ Đã hoàn thành (bấm để bỏ)" : "Đánh dấu đã học xong"}</button></div>
-<div class="pager">${prev ? `<a class="btn ghost" href="#${prev.id}">← ${prev.week}: ${prev.title}</a>` : "<span></span>"}${next ? `<a class="btn" href="#${next.id}">${next.week}: ${next.title} →</a>` : `<a class="btn" href="#kiem-tra">Làm bài kiểm tra tổng hợp →</a>`}</div>`;
+    let h = `<header class="lesson-head"><div class="kicker"><span>${m.week}</span><span>Khoảng ${m.time}</span>${memory.done[m.id] ? '<span class="pos">Đã hoàn thành</span>' : ""}</div><h1>${m.title}</h1>
+<p class="goal">${m.goal}</p>
+<ol class="toc">${m.sections.map((s, k) => `<li><a href="#${m.id}/${k}">${s.h}</a></li>`).join("")}<li><a href="#${m.id}/quiz">Bài kiểm tra</a></li></ol></header>`;
+    m.sections.forEach((s, k) => { h += `<h2 id="${m.id}-${k}">${s.h}</h2><div class="prose">${s.html}</div>`; });
+    h += `<h2 id="${m.id}-quiz">Bài kiểm tra</h2><p class="lede">${m.quiz.length} câu. Bấm vào một đáp án để xem giải thích; đạt từ 80% thì chặng này được đánh dấu hoàn thành.${best != null ? ` Điểm cao nhất của bạn: ${Math.round(best * 100)}%.` : ""}</p><div class="quiz" id="quiz"></div>
+<button class="btn ghost done-btn" id="markDone">${memory.done[m.id] ? "Bỏ đánh dấu hoàn thành" : "Đánh dấu đã học xong"}</button>
+<nav class="pager">${prev ? `<a href="#${prev.id}"><small>Bài trước, ${prev.week}</small><b>${prev.title}</b></a>` : "<span></span>"}${next ? `<a class="next" href="#${next.id}"><small>Bài tiếp, ${next.week}</small><b>${next.title}</b></a>` : `<a class="next" href="#kiem-tra"><small>Hết lộ trình</small><b>Làm bài kiểm tra tổng hợp</b></a>`}</nav>`;
     return h;
   }
 
   function calcPage() {
-    return `<h1>Máy tính chỉ số</h1><p class="lead">Tất cả máy tính trong khóa học, gom về một chỗ. Giá nhập bằng đồng (ví dụ 8,95 trên bảng giá = 8950).</p>` +
+    return `<h1>Máy tính chỉ số</h1><p class="lede">Bảy máy tính dùng trong các bài học, gom về một chỗ. Nhập giá bằng đồng: 8,95 trên bảng giá là 8950.</p>` +
       Object.keys(CALCS).map((k) => `<div data-calc="${k}"></div>`).join("");
   }
   function glossaryPage() {
-    return `<h1>Thuật ngữ</h1><input class="search" id="gq" type="search" placeholder="Tìm thuật ngữ, ví dụ: P/E, nợ xấu…" aria-label="Tìm thuật ngữ"><dl class="gl" id="gl">${C.glossary.map(([t, d]) => `<div data-s="${esc((t + " " + d).toLowerCase())}"><dt>${esc(t)}</dt><dd>${esc(d)}</dd></div>`).join("")}</dl><p id="gnone" class="hint" hidden>Không tìm thấy thuật ngữ phù hợp.</p>`;
+    return `<h1>Thuật ngữ</h1><p class="lede">${C.glossary.length} thuật ngữ gặp trong khóa học, xếp theo bảng chữ cái.</p><input class="search" id="gq" type="search" placeholder="Tìm thuật ngữ, ví dụ: P/E, nợ xấu…" aria-label="Tìm thuật ngữ"><dl class="gl" id="gl">${C.glossary.map(([t, d]) => `<div data-s="${esc((t + " " + d).toLowerCase())}"><dt>${esc(t)}</dt><dd>${esc(d)}</dd></div>`).join("")}</dl><p id="gnone" class="hint" hidden>Không tìm thấy thuật ngữ phù hợp.</p>`;
   }
   function checklistPage() {
     const n = C.checklist.filter((_, i) => memory.check[i]).length;
-    return `<h1>Checklist trước khi mua</h1><p class="lead">Chỉ đặt lệnh khi đánh dấu được cả 10 mục. Mỗi lần xét một mã mới, bấm "Làm lại".</p>` +
-      C.checklist.map((t, i) => `<label class="check${memory.check[i] ? " on" : ""}"><input type="checkbox" data-c="${i}"${memory.check[i] ? " checked" : ""}><span>${i + 1}. ${esc(t)}</span></label>`).join("") +
-      `<div class="card score" id="cs">${n}/${C.checklist.length} mục. ${n === C.checklist.length ? "Đủ điều kiện xem xét đặt lệnh." : "Chưa đủ, chưa nên mua."}</div><button class="btn ghost" id="creset">Làm lại</button>`;
+    return `<h1>Checklist trước khi mua</h1><p class="lede">Chỉ đặt lệnh khi đánh dấu được cả 10 mục. Mỗi lần xét một mã mới, bấm "Xóa hết dấu" để bắt đầu lại.</p>
+<div class="meter" aria-hidden="true">${C.checklist.map((_, i) => `<i class="${memory.check[i] ? "on" : ""}"></i>`).join("")}</div>
+<p class="${n === C.checklist.length ? "pos" : ""}" style="font-weight:600;margin:0 0 14px">${n}/${C.checklist.length} mục. ${n === C.checklist.length ? "Đủ điều kiện để cân nhắc đặt lệnh." : "Chưa đủ, chưa nên mua."}</p>
+<div class="checks">` + C.checklist.map((t, i) => `<label class="check${memory.check[i] ? " on" : ""}"><input type="checkbox" data-c="${i}"${memory.check[i] ? " checked" : ""}><span>${esc(t)}</span></label>`).join("") +
+      `</div><div class="btn-row"><button class="btn ghost" id="creset">Xóa hết dấu</button></div>`;
   }
   function journalPage() {
     const today = new Date().toISOString().slice(0, 10);
     const rows = memory.journal.map((e, i) => `<tr><td>${esc(e.date)}</td><td><b>${esc(e.code)}</b></td><td>${esc(e.side)}</td><td>${fmt(e.price)}</td><td>${fmt(e.qty)}</td><td>${e.tp ? fmt(e.tp) : ""}</td><td>${e.sl ? fmt(e.sl) : ""}</td><td class="reason">${esc(e.reason)}</td><td class="reason">${esc(e.review || "")}</td><td><button class="del" data-d="${i}" aria-label="Xóa dòng">✕</button></td></tr>`).join("");
-    return `<h1>Nhật ký giao dịch</h1><p class="lead">Ghi lại trước khi đặt lệnh, xem lại sau khi đóng lệnh. Dữ liệu chỉ lưu trên trình duyệt này; nhớ xuất CSV định kỳ để không mất.</p>
-<form class="card jform" id="jf">
+    return `<h1>Nhật ký giao dịch</h1><p class="lede">Ghi lại trước khi đặt lệnh, xem lại sau khi đóng lệnh. Dữ liệu chỉ lưu trên trình duyệt này; nhớ xuất CSV định kỳ để không mất.</p>
+<form class="jform" id="jf">
 <label>Ngày<input name="date" type="date" value="${today}" required></label>
 <label>Mã cổ phiếu<input name="code" required maxlength="10" placeholder="HHV"></label>
 <label>Mua / bán<select name="side"><option>Mua</option><option>Bán</option></select></label>
@@ -1140,10 +1287,10 @@ window.COURSE = {
 <label class="wide">Bài học sau khi đóng lệnh (điền sau)<textarea name="review" rows="2" placeholder="Đúng vì phân tích, hay đúng vì may mắn?"></textarea></label>
 <div class="wide"><button class="btn" type="submit">Thêm vào nhật ký</button></div></form>
 ${memory.journal.length ? `<table class="jtable"><thead><tr><th>Ngày</th><th>Mã</th><th>Lệnh</th><th>Giá</th><th>KL</th><th>Chốt lời</th><th>Cắt lỗ</th><th>Lý do</th><th>Bài học</th><th></th></tr></thead><tbody>${rows}</tbody></table>
-<div class="btn-row"><button class="btn ghost" id="jcsv">Xuất file CSV</button></div>` : `<p class="hint">Chưa có giao dịch nào.</p>`}`;
+<div class="btn-row"><button class="btn ghost" id="jcsv">Xuất file CSV</button></div>` : `<p class="empty">Chưa có giao dịch nào. Lệnh đầu tiên bạn ghi ở trên sẽ hiện ra tại đây.</p>`}`;
   }
   function testPage() {
-    return `<h1>Kiểm tra tổng hợp</h1><p class="lead">15 câu ngẫu nhiên từ toàn bộ ${allQuestions().length} câu hỏi của khóa học. Làm lại để gặp bộ câu khác.</p><div class="quiz" id="quiz"></div>`;
+    return `<h1>Kiểm tra tổng hợp</h1><p class="lede">15 câu ngẫu nhiên từ toàn bộ ${allQuestions().length} câu hỏi của khóa học. Làm lại để gặp bộ câu khác.</p><div class="quiz" id="quiz"></div>`;
   }
 
   /* ── Bộ định tuyến ── */
@@ -1167,13 +1314,14 @@ ${memory.journal.length ? `<table class="jtable"><thead><tr><th>Ngày</th><th>M�
     }
     if (page === "kiem-tra") renderQuiz($("#quiz"), shuffle(allQuestions()).slice(0, 15), null);
     if (page === "thuat-ngu") bindGlossary();
+    if (!m && !PAGES.some((p) => p[0] === page)) bindBoard();
     if (page === "checklist") bindChecklist();
     if (page === "nhat-ky") bindJournal();
     renderNav(); renderProgress();
     $("#sidebar").classList.remove("open");
     document.title = (m ? m.week + ": " + m.title : page && PAGES.find((p) => p[0] === page) ? PAGES.find((p) => p[0] === page)[1] : "Lộ trình 8 tuần") + " · Học đọc chỉ số chứng khoán";
     const target = sub != null && m ? document.getElementById(m.id + "-" + sub) : null;
-    if (target) target.scrollIntoView(); else window.scrollTo(0, 0);
+    window.scrollTo(0, target ? target.getBoundingClientRect().top + window.scrollY - 72 : 0);
   }
 
   function bindGlossary() {
